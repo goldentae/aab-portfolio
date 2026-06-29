@@ -1,0 +1,22 @@
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.cursor-trail__dot {
+  position: fixed;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (hover: none) {
+  .cursor-trail { display: none; }
+}

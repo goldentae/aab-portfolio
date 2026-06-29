@@ -1,0 +1,20 @@
+.stage-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 5vw, 4rem);
+}
+
+.stage-divider__line {
+  flex: 1;
+  height: var(--line);
+  background: var(--ink);
+  opacity: 0.25;
+}
+
+.stage-divider__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  opacity: 0.5;
+}

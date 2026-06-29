@@ -1,0 +1,50 @@
+.footer {
+  background: var(--ink);
+  color: var(--paper);
+  position: relative;
+  z-index: 1;
+}
+
+.footer__signoff {
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  padding: 0.75rem 1rem;
+  border-bottom: var(--line-thin) solid rgba(255, 255, 255, 0.15);
+  opacity: 0.55;
+}
+
+.footer__signoff-cursor {
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--paper);
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.footer__top {
+  text-decoration: none;
+  border-bottom: var(--line-thin) solid var(--paper);
+  padding-bottom: 2px;
+}
+
+.footer__top:hover {
+  background: var(--paper);
+  color: var(--ink);
+}

@@ -1,0 +1,77 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: var(--line) solid var(--ink);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+}
+
+.nav__mark {
+  padding: 0.55em 1em;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nav__mark:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.nav__links a:not(.btn) {
+  text-decoration: none;
+  position: relative;
+}
+
+.nav__links a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: var(--line);
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.15s ease;
+}
+
+.nav__links a:not(.btn):hover::after {
+  transform: scaleX(1);
+}
+
+/* Smaller shadow in the tight nav bar */
+.nav__resume {
+  padding: 0.55em 1em;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nav__resume:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+@media (max-width: 560px) {
+  .nav__links {
+    gap: 0.6rem;
+  }
+  .nav__links a:not(.btn) {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+  .nav__mark {
+    font-size: 0.72rem;
+    padding: 0.45em 0.75em;
+  }
+}

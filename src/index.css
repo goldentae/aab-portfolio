@@ -1,0 +1,152 @@
+/* ============================================================
+   TOKENS — strict monochrome, brutalist bold lines
+   ============================================================ */
+:root {
+  --paper: #ffffff;
+  --ink: #0a0a0a;
+  --ash: #8f8f8f; /* locked text */
+  --fog: #f3f3f3; /* locked fill */
+
+  --line: 3px; /* the bold line */
+  --line-thin: 2px;
+  --shadow: 7px 7px 0 var(--ink); /* hard offset, zero blur */
+
+  --display: 'Archivo Black', sans-serif;
+  --body: 'Space Grotesk', sans-serif;
+  --mono: 'Space Mono', monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Content stacks above the fixed background (which is z-index: 0). */
+main,
+.nav,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sections sit on a light scrim so the moving background reads through
+   the margins while content stays legible. */
+main > section {
+  position: relative;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: var(--line) solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono-label {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.rule {
+  border: 0;
+  border-top: var(--line) solid var(--ink);
+}
+
+/* Hard-edged button — the only "component primitive" shared globally */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85em 1.5em;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(7px, 7px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn--solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ============================================================
+   MOTION SAFETY
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+}

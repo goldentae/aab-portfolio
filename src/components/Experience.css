@@ -1,0 +1,301 @@
+.exp {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-bottom: var(--line) solid var(--ink);
+}
+
+/* ── Header ── */
+.exp__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.exp__title {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  display: flex;
+  flex-direction: column;
+}
+
+.exp__title span {
+  opacity: 0;
+  transform: translateX(-12px);
+  animation: exp-reveal 0.45s ease forwards;
+}
+.exp__title span:nth-child(1) { animation-delay: 0.1s; }
+.exp__title span:nth-child(2) { animation-delay: 0.3s; }
+
+@keyframes exp-reveal {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.exp__counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  border: var(--line) solid var(--ink);
+  padding: 0.75em 1.1em;
+  box-shadow: var(--shadow);
+  background: var(--paper);
+}
+
+.exp__counter-num {
+  font-size: 1.6rem;
+}
+
+.exp__counter-sep {
+  font-size: 1.1rem;
+}
+
+/* ── Latest label ── */
+.exp__latest {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  opacity: 0.4;
+  margin-bottom: 0.6rem;
+  padding-left: 5.5rem;
+}
+
+/* ── Timeline list ── */
+.exp__list {
+  list-style: none;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Vertical line running through all nodes */
+.exp__list::before {
+  content: '';
+  position: absolute;
+  left: 2.6rem;
+  top: 0;
+  bottom: 0;
+  width: var(--line);
+  background: var(--ink);
+}
+
+/* ── Origin marker ── */
+.exp__origin {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-left: calc(2.6rem - 6px);
+  padding-top: 0.15rem;
+}
+
+.exp__origin-node {
+  width: 14px;
+  height: 14px;
+  border: var(--line) solid var(--ash);
+  background: var(--paper);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.exp__origin-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--ash);
+  white-space: nowrap;
+}
+
+/* ── Entry ── */
+.exp__entry {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0 1.5rem;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.exp__entry:last-child {
+  padding-bottom: 0;
+}
+
+/* ── Node (left column) ── */
+.exp__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.exp__node-id {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  opacity: 0.5;
+}
+
+.exp__node-dot {
+  width: 18px;
+  height: 18px;
+  border: var(--line) solid var(--ink);
+  background: var(--paper);
+  flex-shrink: 0;
+}
+
+.exp__entry--active .exp__node-dot {
+  background: var(--ink);
+}
+
+/* ── Card (right column) ── */
+.exp__card {
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow);
+  background: var(--paper);
+  overflow: hidden;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.exp__card:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Header bar */
+.exp__card-header {
+  background: var(--ink);
+  padding: 0.75rem 1.25rem;
+}
+
+.exp__entry--completed .exp__card-header {
+  background: var(--fog);
+  border-bottom: var(--line-thin) solid var(--ink);
+}
+
+.exp__card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.exp__period {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+}
+
+.exp__entry--active .exp__period {
+  color: var(--paper);
+}
+
+.exp__entry--completed .exp__period {
+  color: var(--ash);
+}
+
+/* Status badge */
+.exp__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  padding: 0.3em 0.7em;
+  border: var(--line-thin) solid currentColor;
+}
+
+.exp__badge--active {
+  color: var(--paper);
+  border-color: var(--paper);
+}
+
+.exp__badge--completed {
+  color: var(--ash);
+  border-color: var(--ash);
+}
+
+/* Pulse dot for active */
+.exp__pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* Body */
+.exp__card-body {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.exp__company {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.exp__abbr {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  opacity: 0.45;
+  margin-bottom: 0.75rem;
+}
+
+.exp__role {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
+
+/* ── Reveal animation (inherits from Reveal.css) ── */
+.exp__entry.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.exp__entry.reveal--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .exp__list::before {
+    left: 1.6rem;
+  }
+
+  .exp__entry {
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0 1rem;
+  }
+
+  .exp__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .exp__latest {
+    padding-left: 3.5rem;
+  }
+
+  .exp__origin {
+    padding-left: calc(1.6rem - 6px);
+  }
+}

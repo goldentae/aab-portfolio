@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Stage Not Found · Armand Angelo Barrios</title>
+  <link rel="icon" type="image/png" href="/frog.png.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+    :root {
+      --ink: #0a0a0a;
+      --paper: #ffffff;
+      --ash: #8f8f8f;
+      --fog: #f3f3f3;
+      --line: 3px;
+      --shadow: 7px 7px 0 var(--ink);
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .frame {
+      border: var(--line) solid var(--ink);
+      box-shadow: var(--shadow);
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .frame__header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .frame__dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--paper);
+      animation: blink 1.2s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .frame__body {
+      padding: 2.5rem 2rem;
+    }
+
+    .code {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(5rem, 20vw, 8rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 2rem;
+    }
+
+    .message {
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      line-height: 1.7;
+      border-top: var(--line) solid var(--ink);
+      padding-top: 1.25rem;
+      margin-bottom: 2rem;
+      color: var(--ash);
+    }
+
+    .message strong {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6em;
+      padding: 0.85em 1.5em;
+      background: var(--ink);
+      color: var(--paper);
+      border: var(--line) solid var(--ink);
+      box-shadow: var(--shadow);
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn:active {
+      transform: translate(7px, 7px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="frame__header">
+      <span>AAB · SYSTEM ERROR</span>
+      <span class="frame__dot"></span>
+    </div>
+    <div class="frame__body">
+      <div class="code">404</div>
+      <p class="label">Stage Not Found</p>
+      <p class="message">
+        <strong>This page doesn't exist.</strong><br />
+        The stage you're looking for was never loaded — or it moved. Either way, the map doesn't go here.
+      </p>
+      <a class="btn" href="/">↩ Return to Base</a>
+    </div>
+  </div>
+</body>
+</html>

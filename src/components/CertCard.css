@@ -1,0 +1,121 @@
+.cert {
+  border: var(--line) solid var(--ink);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 240px;
+  background: var(--paper);
+}
+
+/* ---------- EARNED: full ink, hard shadow, scales on hover ---------- */
+.cert--earned {
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+  transition: scale 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cert--earned:hover {
+  scale: 1.03;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+/* ---------- LOCKED: grayed out, diagonal hatch lines ---------- */
+.cert--locked {
+  border-color: var(--ash);
+  color: var(--ash);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 11px,
+    var(--fog) 11px,
+    var(--fog) 13px
+  );
+}
+
+.cert__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cert__id {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  line-height: 1;
+  border: var(--line-thin) solid currentColor;
+  padding: 0.3em 0.5em;
+}
+
+.cert__status {
+  padding: 0.45em 0.8em;
+}
+
+.cert--earned .cert__status {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cert--locked .cert__status {
+  border: var(--line-thin) dashed var(--ash);
+}
+
+.cert__name {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+
+.cert__bottom {
+  border-top: var(--line-thin) solid currentColor;
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cert__note {
+  font-size: 0.9rem;
+  max-width: 42ch;
+}
+
+.cert {
+  position: relative;
+}
+
+.cert__locked-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  color: var(--paper);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.cert--locked:hover .cert__locked-overlay {
+  opacity: 1;
+}
+
+.cert__credly {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: var(--line-thin) solid currentColor;
+  width: fit-content;
+}
+
+.cert__credly:hover {
+  opacity: 0.65;
+}

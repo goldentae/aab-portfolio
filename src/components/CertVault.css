@@ -1,0 +1,231 @@
+.vault {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-bottom: var(--line) solid var(--ink);
+}
+
+/* ── Section header ── */
+.vault__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.vault__title {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  display: flex;
+  flex-direction: column;
+}
+
+.vault__title span {
+  opacity: 0;
+  transform: translateX(-12px);
+  animation: name-reveal 0.45s ease forwards;
+}
+.vault__title span:nth-child(1) { animation-delay: 0.1s; }
+.vault__title span:nth-child(2) { animation-delay: 0.3s; }
+
+@keyframes name-reveal {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.vault__subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  opacity: 0.5;
+  align-self: flex-end;
+}
+
+/* ── Drawers wrapper ── */
+.vault__drawers {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Drawer ── */
+.drawer {
+  border: var(--line) solid var(--ink);
+  background: var(--paper);
+}
+
+.drawer + .drawer {
+  border-top: none;
+}
+
+/* Trigger (the clickable header bar) */
+.drawer__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 2.5vw, 1.75rem);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  border-bottom: var(--line) solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.drawer--open .drawer__trigger {
+  border-bottom-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.drawer__trigger:hover:not(.drawer--open .drawer__trigger) {
+  background: var(--fog);
+}
+
+.drawer__trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+/* Vertical accent bar */
+.drawer__accent {
+  display: block;
+  width: 5px;
+  height: 2.8rem;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.drawer__label {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.drawer__sublabel {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  opacity: 0.6;
+  margin-top: 0.35rem;
+}
+
+.drawer--open .drawer__sublabel {
+  opacity: 0.5;
+}
+
+.drawer__trigger-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.drawer__count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-size: 1.1rem;
+}
+
+.drawer__count-sep {
+  font-size: 0.9rem;
+  opacity: 0.5;
+}
+
+.drawer__toggle {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  border: var(--line-thin) solid currentColor;
+  padding: 0.4em 0.75em;
+  transition: opacity 0.15s ease;
+}
+
+.drawer__trigger:hover .drawer__toggle {
+  opacity: 0.7;
+}
+
+/* ── Collapse animation ── */
+.drawer__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer--open .drawer__body {
+  grid-template-rows: 1fr;
+}
+
+.drawer__body-inner {
+  overflow: hidden;
+  padding: 0 clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.drawer--open .drawer__body-inner {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* ── XP bar (per drawer) ── */
+.drawer__xp {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.drawer__xp-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.7;
+}
+
+.drawer__xp-track {
+  width: 100%;
+  height: 10px;
+  border: var(--line-thin) solid var(--ink);
+  background: transparent;
+  overflow: hidden;
+}
+
+.drawer__xp-fill {
+  height: 100%;
+  background: var(--ink);
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Card grid (shared with CertCard) ── */
+.vault__grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* ── Footer note ── */
+.vault__footnote {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  color: var(--ash);
+}
+
+/* ── Responsive ── */
+@media (max-width: 760px) {
+  .vault__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vault__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .drawer__toggle {
+    display: none;
+  }
+}

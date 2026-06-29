@@ -1,0 +1,97 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.bg__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 1. DOT GRID scrolls diagonally, loops on one tile (32px) ---------- */
+.bg__dots {
+  animation: drift 14s linear infinite;
+}
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(32px, 32px); }
+}
+
+/* ---------- 2. VERTICAL LINES slide left, loop on one column (120px) ---------- */
+.bg__lines {
+  animation: slide 16s linear infinite;
+}
+@keyframes slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-120px); }
+}
+
+/* ---------- 3. SHOOTING-STAR DOTS ---------- */
+.bg__stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  width: var(--size, 3px);
+  height: var(--size, 3px);
+  border-radius: 50%;
+  background: var(--ink);
+  /* comet tail: a soft streak trailing the dot, angled along travel */
+  box-shadow:
+    -8px -4px 6px -2px rgba(10, 10, 10, 0.45),
+    -16px -9px 10px -4px rgba(10, 10, 10, 0.18);
+  opacity: 0;
+  animation: shoot var(--dur, 6s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .bg__stars { opacity: 0.7; }
+}
+
+/* ---------- 4. GRAIN OVERLAY ---------- */
+.bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg__dots,
+  .bg__lines,
+  .star {
+    animation: none;
+  }
+  .star { opacity: 0; }
+}
